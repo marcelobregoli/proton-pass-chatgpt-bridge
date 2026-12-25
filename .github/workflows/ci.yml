@@ -1,0 +1,23 @@
+name: Proton Pass bridge CI
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Metadata redaction and safe-output tests
+        run: python3 -m unittest -v test_bridge
+      - name: Compile adapter
+        run: python3 -m py_compile bridge.py desktop_bridge.py
